@@ -6,6 +6,13 @@ on:
   pull_request:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -59,3 +66,13 @@ jobs:
         with:
           name: screenshots
           path: tools/desktop-preview/ui-desktop/build/screenshots/
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: junit-test-results
+          path: |
+            core/build/test-results/test/*.xml
+            data/build/test-results/test/*.xml
+            tools/desktop-preview/ui-desktop/build/test-results/test/*.xml
+          if-no-files-found: ignore
