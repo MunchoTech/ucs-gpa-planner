@@ -380,7 +380,7 @@ fun SegmentedControl(options: List<String>, selectedIndex: Int, onSelect: (Int) 
             Box(
                 Modifier
                     .weight(1f)
-                    .heightIn(min = 38.dp)
+                    .heightIn(min = 48.dp)
                     .clip(Radii.small)
                     .background(if (selected) c.surface else Color.Transparent)
                     .then(if (selected) Modifier.border(1.dp, c.line, Radii.small) else Modifier)
@@ -404,7 +404,7 @@ fun SelectChip(text: String, selected: Boolean, onClick: () -> Unit, modifier: M
             .background(if (selected) c.ink else c.surface)
             .border(1.dp, if (selected) c.ink else c.line, Radii.pill)
             .selectable(selected = selected, role = Role.RadioButton, onClick = onClick)
-            .heightIn(min = 36.dp)
+            .heightIn(min = 44.dp)
             .padding(horizontal = 14.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(6.dp),
@@ -450,6 +450,7 @@ private fun GradeChip(grade: GradeDefinition, selected: Boolean, onClick: () -> 
             .background(if (selected) c.ink else c.surface)
             .border(1.dp, if (selected) c.ink else c.line, Radii.control)
             .selectable(selected = selected, role = Role.RadioButton, onClick = onClick)
+            .heightIn(min = 48.dp)
             .padding(horizontal = 10.dp, vertical = 7.dp)
             .semantics(mergeDescendants = true) { contentDescription = "${grade.code}, ${Format.decimals(grade.points, 2)} points, ${grade.description}" },
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -473,7 +474,7 @@ fun GradeSegments(options: List<String>, selected: String?, onSelect: (String?) 
             Box(
                 Modifier
                     .weight(1f)
-                    .heightIn(min = 34.dp)
+                    .heightIn(min = 44.dp)
                     .clip(RoundedCornerShape(6.dp))
                     .background(if (isSel) c.accent else Color.Transparent)
                     .selectable(selected = isSel, role = Role.RadioButton, onClick = { onSelect(if (isSel) null else g) })
@@ -505,5 +506,5 @@ fun KeyValueRow(label: String, value: String, modifier: Modifier = Modifier, val
 
 @Composable
 fun ClickableText(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, color: Color = Ucs.colors.primary, style: TextStyle = Ucs.type.labelSmall) {
-    Text(text, style = style, color = color, modifier = modifier.clip(Radii.small).clickable(role = Role.Button, onClick = onClick).padding(vertical = 6.dp, horizontal = 2.dp))
+    Text(text, style = style, color = color, modifier = modifier.heightIn(min = 48.dp).clip(Radii.small).clickable(role = Role.Button, onClick = onClick).padding(vertical = 6.dp, horizontal = 2.dp))
 }

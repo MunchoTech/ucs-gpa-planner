@@ -2,7 +2,6 @@ package ucs.gpa.ui.screens
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -29,7 +28,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import ucs.gpa.core.calc.Severity
 import ucs.gpa.core.calc.YearResult
@@ -191,10 +189,9 @@ private fun YearTabs(years: List<YearResult>, selectedId: String?, onSelect: (St
             )
         }
         if (years.size < 7) {
-            Box(
-                Modifier.size(36.dp).clip(CircleShape).border(1.dp, c.line, CircleShape).background(c.surface)
-                    .clickable(role = Role.Button, onClick = onAdd),
-                contentAlignment = Alignment.Center,
+            IconButton(
+                onClick = onAdd,
+                modifier = Modifier.size(48.dp).clip(CircleShape).border(1.dp, c.line, CircleShape).background(c.surface),
             ) {
                 Icon(Icons.Outlined.Add, contentDescription = "Add a year", tint = c.ink2, modifier = Modifier.size(18.dp))
             }

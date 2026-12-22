@@ -188,6 +188,7 @@ private fun StandingCard(ctx: ScreenContext) {
                 color = c.brand,
                 track = c.heroRaised,
                 height = 5.dp,
+                description = "$earned of $programmeCredits credits earned",
             )
             Text(
                 "${if (programmeCredits > 0) earned * 100 / programmeCredits else 0}% of a typical ${programmeCredits}-credit degree",

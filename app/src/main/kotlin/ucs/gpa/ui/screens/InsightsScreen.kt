@@ -102,6 +102,7 @@ private fun TargetProgressCard(i: Insight.TargetProgress) {
             marker = (a.target.gpa / max).toFloat(),
             markerColor = c.accent,
             height = 8.dp,
+            description = "Current GPA ${Format.gpa(cur)} of 5.00; target ${Format.decimals(a.target.gpa, 2)}",
         )
         Spacer(Modifier.height(6.dp))
         Row {

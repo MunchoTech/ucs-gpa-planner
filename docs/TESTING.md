@@ -15,6 +15,8 @@ The UI code in `app/src/main/kotlin/ucs/gpa/ui` uses no Android APIs, so the ver
 compiles exactly those files for the JVM desktop (Compose Multiplatform) and drives them with the
 Compose UI test API. Screenshots are rendered by Skia, the same engine Android uses, with the app's
 real fonts and logo. They are written to `tools/desktop-preview/ui-desktop/build/screenshots`.
+UI flow tests also check accessibility descriptions for key values, including the degree-credit
+progress indicator.
 
 ## Running
 

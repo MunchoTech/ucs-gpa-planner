@@ -47,6 +47,8 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.ProgressBarRangeInfo
+import androidx.compose.ui.semantics.progressBarRangeInfo
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextOverflow
@@ -96,7 +98,7 @@ fun SectionHeader(title: String, modifier: Modifier = Modifier, action: String? 
                 action,
                 style = Ucs.type.labelSmall,
                 color = Ucs.colors.primary,
-                modifier = Modifier.clip(Radii.small).clickable(role = Role.Button, onClick = onAction).padding(horizontal = 6.dp, vertical = 6.dp),
+                modifier = Modifier.heightIn(min = 48.dp).clip(Radii.small).clickable(role = Role.Button, onClick = onAction).padding(horizontal = 8.dp),
             )
         }
     }
@@ -339,9 +341,16 @@ fun ProgressTrack(
     height: Dp = 6.dp,
     marker: Float? = null,
     markerColor: Color = Ucs.colors.ink,
+    description: String? = null,
 ) {
     val animated by animateFloatAsState(fraction.coerceIn(0f, 1f), tween(500), label = "progress")
-    Box(modifier.fillMaxWidth().height(height + 6.dp), contentAlignment = Alignment.CenterStart) {
+    Box(
+        modifier.fillMaxWidth().height(height + 6.dp).semantics {
+            progressBarRangeInfo = ProgressBarRangeInfo(fraction.coerceIn(0f, 1f), 0f..1f)
+            if (description != null) contentDescription = description
+        },
+        contentAlignment = Alignment.CenterStart,
+    ) {
         Box(Modifier.fillMaxWidth().height(height).clip(RoundedCornerShape(50)).background(track))
         Box(Modifier.fillMaxWidth(animated).height(height).clip(RoundedCornerShape(50)).background(color))
         if (marker != null) {
