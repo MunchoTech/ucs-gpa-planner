@@ -217,7 +217,10 @@ private fun RequirementCard(ctx: ScreenContext, a: TargetAnalysis) {
         val total = a.totalCredits
         if (total > 0) {
             Spacer(Modifier.height(12.dp))
-            ProgressTrack(a.current.countedCredits.toFloat() / total)
+            ProgressTrack(
+                fraction = a.current.countedCredits.toFloat() / total,
+                description = "${a.current.countedCredits} of $total planned credits completed",
+            )
             Text("${a.current.countedCredits * 100 / total}% of planned credits completed", style = Ucs.type.caption, color = c.ink3)
         }
         if (current != null || ctx.derived.projection != null) {
