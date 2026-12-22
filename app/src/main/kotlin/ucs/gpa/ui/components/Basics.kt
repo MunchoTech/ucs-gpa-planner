@@ -98,7 +98,7 @@ fun SectionHeader(title: String, modifier: Modifier = Modifier, action: String? 
                 action,
                 style = Ucs.type.labelSmall,
                 color = Ucs.colors.primary,
-                modifier = Modifier.clip(Radii.small).clickable(role = Role.Button, onClick = onAction).padding(horizontal = 6.dp, vertical = 6.dp),
+                modifier = Modifier.heightIn(min = 48.dp).clip(Radii.small).clickable(role = Role.Button, onClick = onAction).padding(horizontal = 8.dp),
             )
         }
     }

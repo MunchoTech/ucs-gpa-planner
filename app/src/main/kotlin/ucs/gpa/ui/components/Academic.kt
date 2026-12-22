@@ -506,5 +506,5 @@ fun KeyValueRow(label: String, value: String, modifier: Modifier = Modifier, val
 
 @Composable
 fun ClickableText(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, color: Color = Ucs.colors.primary, style: TextStyle = Ucs.type.labelSmall) {
-    Text(text, style = style, color = color, modifier = modifier.clip(Radii.small).clickable(role = Role.Button, onClick = onClick).padding(vertical = 6.dp, horizontal = 2.dp))
+    Text(text, style = style, color = color, modifier = modifier.heightIn(min = 48.dp).clip(Radii.small).clickable(role = Role.Button, onClick = onClick).padding(vertical = 6.dp, horizontal = 2.dp))
 }
