@@ -380,7 +380,7 @@ fun SegmentedControl(options: List<String>, selectedIndex: Int, onSelect: (Int) 
             Box(
                 Modifier
                     .weight(1f)
-                    .heightIn(min = 38.dp)
+                    .heightIn(min = 48.dp)
                     .clip(Radii.small)
                     .background(if (selected) c.surface else Color.Transparent)
                     .then(if (selected) Modifier.border(1.dp, c.line, Radii.small) else Modifier)
@@ -404,7 +404,7 @@ fun SelectChip(text: String, selected: Boolean, onClick: () -> Unit, modifier: M
             .background(if (selected) c.ink else c.surface)
             .border(1.dp, if (selected) c.ink else c.line, Radii.pill)
             .selectable(selected = selected, role = Role.RadioButton, onClick = onClick)
-            .heightIn(min = 36.dp)
+            .heightIn(min = 44.dp)
             .padding(horizontal = 14.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(6.dp),
