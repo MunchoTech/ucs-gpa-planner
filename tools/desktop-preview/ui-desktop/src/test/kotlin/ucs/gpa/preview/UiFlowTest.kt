@@ -61,6 +61,7 @@ class UiFlowTest {
         rule.waitForIdle()
         rule.onNodeWithTag("demo-banner").assertIsDisplayed()
         rule.onNodeWithTag("cumulative-gpa").assert(hasContentDescription("GPA 3.65"))
+        rule.onNode(hasContentDescription("credits earned", substring = true)).assertExists()
         assertTrue(ready().stored.onboardingComplete)
     }
 
