@@ -450,6 +450,7 @@ private fun GradeChip(grade: GradeDefinition, selected: Boolean, onClick: () -> 
             .background(if (selected) c.ink else c.surface)
             .border(1.dp, if (selected) c.ink else c.line, Radii.control)
             .selectable(selected = selected, role = Role.RadioButton, onClick = onClick)
+            .heightIn(min = 48.dp)
             .padding(horizontal = 10.dp, vertical = 7.dp)
             .semantics(mergeDescendants = true) { contentDescription = "${grade.code}, ${Format.decimals(grade.points, 2)} points, ${grade.description}" },
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -473,7 +474,7 @@ fun GradeSegments(options: List<String>, selected: String?, onSelect: (String?) 
             Box(
                 Modifier
                     .weight(1f)
-                    .heightIn(min = 34.dp)
+                    .heightIn(min = 44.dp)
                     .clip(RoundedCornerShape(6.dp))
                     .background(if (isSel) c.accent else Color.Transparent)
                     .selectable(selected = isSel, role = Role.RadioButton, onClick = { onSelect(if (isSel) null else g) })
